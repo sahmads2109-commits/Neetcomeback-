@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#060911"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7dc81"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#a88318"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  <rect x="18" y="18" width="476" height="476" rx="96" fill="none" stroke="url(#goldGrad)" stroke-width="8"/>
+  <path d="M256 76 L392 132 V248 C392 338 332 406 256 436 C180 406 120 338 120 248 V132 Z" fill="#0d1424" stroke="url(#goldGrad)" stroke-width="6"/>
+  <rect x="234" y="132" width="44" height="116" rx="10" fill="url(#goldGrad)" opacity="0.28"/>
+  <rect x="198" y="168" width="116" height="44" rx="10" fill="url(#goldGrad)" opacity="0.28"/>
+  <polyline points="144,268 196,268 218,224 246,312 276,196 302,262 356,184" fill="none" stroke="url(#emeraldGrad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="368,168 334,176 358,204" fill="#34d399"/>
+  <text x="256" y="372" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="54" fill="url(#goldGrad)" letter-spacing="3">NEET</text>
+  <text x="256" y="404" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="22" fill="#e2e8f0" letter-spacing="4">COMEBACK</text>
+</svg>

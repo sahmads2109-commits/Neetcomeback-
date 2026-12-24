@@ -1,0 +1,26 @@
+{
+  "name": "NEET Comeback",
+  "short_name": "NEET Comeback",
+  "description": "Offline-first NEET preparation, weightage tracker, DPP studio & mock analyzer by INCRESH STUDIO.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070a12",
+  "theme_color": "#070a12",
+  "icons": [
+    {
+      "src": "neet-comeback-logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "neet-comeback-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "neet-comeback-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

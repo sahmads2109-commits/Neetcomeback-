@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#070a12" />
+<title>NEET Comeback — Launched by INCRESH STUDIO</title>
+<link rel="icon" type="image/png" sizes="512x512" href="neet-comeback-logo.png" />
+<link rel="icon" type="image/svg+xml" href="neet-comeback-logo.svg" />
+<link rel="apple-touch-icon" href="neet-comeback-logo.png" />
+<link rel="manifest" href="manifest.json" />
+<style>
+  :root {
+    --bg: #070a12;
+    --bg-elev: #0d1220;
+    --card: rgba(17, 24, 39, 0.90);
+    --card-solid: #111827;
+    --card2: #182236;
+    --border: rgba(212, 175, 55, 0.24);
+    --border-soft: rgba(148, 163, 184, 0.20);
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --gold: #d4af37;
+    --gold-bright: #f7dc81;
+    --gold-soft: rgba(212, 175, 55, 0.16);
+    --green: #10b981;
+    --green-soft: rgba(16, 185, 129, 0.16);
+    --blue: #38bdf8;
+    --blue-soft: rgba(56, 189, 248, 0.16);
+    --red: #f43f5e;
+    --red-soft: rgba(244, 63, 94, 0.16);
+    --shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 17px; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(212, 175, 55, 0.11), transparent 40%),
+      radial-gradient(circle at 90% 15%, rgba(56, 189, 248, 0.08), transparent 42%),
+      var(--bg);
+    color: var(--text);
+    padding-bottom: calc(104px + env(safe-area-inset-bottom));
+    line-height: 1.55;
+    font-size: 1rem;
+  }
+
+  /* Premium Header */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(7, 10, 18, 0.94); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border); padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 11px; }
+  .brand-crest {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: linear-gradient(135deg, #27200c, #111827);
+    border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; flex-shrink: 0;
+    box-shadow: 0 0 16px rgba(212, 175, 55, 0.28);
+  }
+  .brand h1 {
+    margin: 0; font-size: 1.2rem; font-weight: 900; letter-spacing: 0.3px;
+    background: linear-gradient(90deg, #ffffff, var(--gold-bright));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .brand .sub-brand { font-size: 0.78rem; color: var(--muted); font-weight: 600; display: block; }
+  .hdr-actions { display: flex; align-items: center; gap: 8px; }
+  .badge-pill {
+    background: var(--gold-soft); border: 1px solid var(--border); border-radius: 999px;
+    padding: 6px 12px; font-size: 0.8rem; font-weight: 800; color: var(--gold-bright); white-space: nowrap;
+  }
+  .lock-btn {
+    background: var(--card2); border: 1px solid var(--border-soft); color: var(--text);
+    border-radius: 10px; padding: 6px 10px; font-size: 0.92rem; font-weight: 700; cursor: pointer;
+  }
+
+  .container { max-width: 1020px; margin: 0 auto; padding: 16px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 700px) {
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-2-sm1 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--card); backdrop-filter: blur(10px);
+    border: 1px solid var(--border-soft); border-radius: 18px;
+    padding: 17px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .card-gold {
+    background: linear-gradient(145deg, rgba(24, 29, 46, 0.96), rgba(11, 15, 25, 0.99));
+    border: 1px solid var(--border);
+  }
+  .card-title {
+    font-size: 0.82rem; font-weight: 800; color: var(--gold-bright); text-transform: uppercase;
+    letter-spacing: 0.7px; margin: 0 0 12px 0; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .big-num { font-size: 1.88rem; font-weight: 900; line-height: 1.15; letter-spacing: -0.3px; }
+  .sub-txt { font-size: 0.86rem; color: var(--muted); margin-top: 4px; }
+
+  .progress-wrap {
+    background: #060911; border-radius: 999px; height: 11px; overflow: hidden;
+    margin: 10px 0; border: 1px solid var(--border-soft);
+  }
+  .progress-bar {
+    height: 100%; background: linear-gradient(90deg, var(--gold), var(--green));
+    transition: width 0.35s ease;
+  }
+
+  .tag {
+    display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 7px;
+    font-size: 0.76rem; font-weight: 800; letter-spacing: 0.2px;
+  }
+  .tag-high { background: var(--gold-soft); color: var(--gold-bright); border: 1px solid rgba(212,175,55,0.35); }
+  .tag-med { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(56,189,248,0.28); }
+  .tag-low { background: rgba(148,163,184,0.14); color: var(--muted); }
+  .tag-ok { background: var(--green-soft); color: var(--green); border: 1px solid rgba(16,185,129,0.32); }
+  .tag-warn { background: var(--red-soft); color: var(--red); border: 1px solid rgba(244,63,94,0.32); }
+
+  input, select, textarea {
+    width: 100%; background: #070b14; color: var(--text); border: 1px solid var(--border-soft);
+    border-radius: 11px; padding: 11px 12px; font-size: 0.94rem; font-family: inherit;
+    transition: border-color 0.2s;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+  label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; font-weight: 700; }
+
+  .btn {
+    border: none; border-radius: 11px; padding: 11px 16px; font-size: 0.94rem; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    transition: transform 0.12s, opacity 0.2s; text-decoration: none;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-gold {
+    background: linear-gradient(135deg, #f0cd69, #c49b27); color: #120d00;
+    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.28);
+  }
+  .btn-wa {
+    background: linear-gradient(135deg, #25d366, #128c7e); color: #ffffff;
+    box-shadow: 0 4px 16px rgba(37, 211, 102, 0.28);
+  }
+  .btn-primary { background: var(--blue); color: #04101a; }
+  .btn-ghost { background: var(--card2); color: var(--text); border: 1px solid var(--border-soft); }
+  .btn-danger { background: var(--red-soft); color: var(--red); border: 1px solid rgba(244,63,94,0.3); }
+  .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 9px; }
+
+  /* Reality Pace Banner */
+  .reality-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 12px;
+  }
+  @media (max-width: 640px) { .reality-grid { grid-template-columns: 1fr; } }
+  .reality-box {
+    background: rgba(7, 10, 18, 0.82); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px;
+  }
+  .reality-val { font-size: 1.18rem; font-weight: 900; color: var(--gold-bright); }
+  .reality-lbl { font-size: 0.82rem; color: var(--muted); }
+
+  /* Subject Graph Card on Home */
+  .sub-graph-wrap {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 720px) { .sub-graph-wrap { grid-template-columns: 1fr; } }
+  .v-chart-box {
+    background: rgba(7, 10, 18, 0.72); border: 1px solid var(--border-soft);
+    border-radius: 14px; padding: 14px 12px 10px;
+  }
+  .v-bars {
+    display: flex; align-items: flex-end; justify-content: space-around;
+    height: 162px; gap: 12px; border-bottom: 1px solid var(--border-soft); padding-bottom: 8px;
+  }
+  .v-col {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%;
+  }
+  .v-bar-pair {
+    display: flex; align-items: flex-end; gap: 6px; height: 120px; width: 100%; justify-content: center;
+  }
+  .v-bar {
+    width: 24px; border-radius: 6px 6px 0 0; transition: height 0.35s ease; min-height: 6px;
+  }
+  .v-val { font-size: 0.78rem; font-weight: 800; margin-bottom: 4px; color: #fff; }
+  .v-name { font-size: 0.84rem; font-weight: 800; margin-top: 7px; color: var(--gold-bright); }
+  .v-sub { font-size: 0.75rem; color: var(--muted); }
+  .legend-row {
+    display: flex; justify-content: center; gap: 14px; margin-top: 8px; font-size: 0.78rem; color: var(--muted); font-weight: 700;
+  }
+  .dot-sq { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+
+  /* Syllabus & Weightage */
+  .tabs-bar { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 5px; margin-bottom: 11px; }
+  .chip {
+    padding: 8px 14px; border-radius: 999px; font-size: 0.86rem; font-weight: 800;
+    background: var(--card-solid); border: 1px solid var(--border-soft); color: var(--muted); cursor: pointer; white-space: nowrap;
+  }
+  .chip.active { background: var(--gold-soft); color: var(--gold-bright); border-color: var(--gold); }
+
+  .ch-item {
+    background: var(--card); border: 1px solid var(--border-soft); border-radius: 14px;
+    padding: 14px; margin-bottom: 11px;
+  }
+  .ch-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .ch-name { font-size: 1rem; font-weight: 800; margin: 0; color: #fff; }
+  .ch-meta { font-size: 0.82rem; color: var(--muted); margin-top: 5px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .ch-controls {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 11px;
+    padding-top: 11px; border-top: 1px dashed var(--border-soft);
+  }
+  @media (max-width: 640px) { .ch-controls { grid-template-columns: 1fr 1fr; } }
+  .chk-box {
+    display: flex; align-items: center; gap: 7px; background: #070b14; padding: 8px 10px;
+    border-radius: 9px; border: 1px solid var(--border-soft); font-size: 0.84rem; font-weight: 700; cursor: pointer;
+  }
+  .chk-box input { width: 17px; height: 17px; margin: 0; accent-color: var(--gold); }
+
+  .dpp-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: #070b14; border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px 11px; margin-top: 9px;
+  }
+  .counter-grp { display: flex; align-items: center; gap: 7px; }
+  .cnt-btn {
+    width: 31px; height: 31px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--card2); color: var(--gold-bright); font-weight: 900; font-size: 1.05rem; cursor: pointer;
+  }
+
+  /* Studio Brand Footer Promo */
+  .studio-promo {
+    margin-top: 18px;
+    background: linear-gradient(145deg, #171307, #0b0f19);
+    border: 1.5px solid var(--gold);
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.16);
+  }
+  .studio-badge {
+    display: inline-block; padding: 4px 12px; border-radius: 999px;
+    background: var(--gold-soft); border: 1px solid var(--gold);
+    color: var(--gold-bright); font-size: 0.75rem; font-weight: 900; letter-spacing: 0.8px; text-transform: uppercase;
+  }
+  .studio-title { font-size: 1.2rem; font-weight: 900; margin: 8px 0 5px; color: #fff; }
+  .studio-services {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 12px 0;
+  }
+  .srv-pill {
+    font-size: 0.8rem; font-weight: 700; padding: 5px 10px; border-radius: 9px;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border-soft); color: #f1f5f9;
+  }
+  .wa-box {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px;
+    margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
+  }
+
+  /* Bottom Nav */
+  nav.bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    background: rgba(7, 10, 18, 0.97); backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr);
+    padding: 7px 4px calc(7px + env(safe-area-inset-bottom));
+  }
+  .toast-banner {
+    position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); z-index: 250;
+    background: #0f172a; color: var(--gold-bright);
+    border: 1.5px solid var(--gold); border-radius: 12px;
+    padding: 10px 16px; font-size: 0.86rem; font-weight: 800;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.65);
+    max-width: 92vw; text-align: center; display: none;
+  }
+  .toast-banner.show { display: block; }
+  .nav-btn {
+    background: none; border: none; color: var(--muted); font-size: 0.76rem; font-weight: 800;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; cursor: pointer;
+  }
+  .nav-btn.active { color: var(--gold-bright); }
+  .nav-ico { font-size: 1.22rem; }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border-soft); font-size: 0.9rem; gap: 8px; }
+  .stat-row:last-child { border-bottom: none; }
+  .chart-bars { display: flex; align-items: flex-end; gap: 8px; height: 115px; padding-top: 12px; }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+  .bar-fill { width: 100%; max-width: 34px; border-radius: 7px 7px 0 0; background: var(--gold); min-height: 5px; }
+  .bar-lbl { font-size: 0.74rem; color: var(--muted); text-align: center; }
+
+  /* Modals: First-Entry Onboarding & PIN Lock */
+  .overlay-modal {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(4, 6, 12, 0.95); backdrop-filter: blur(16px);
+    display: none; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
+  }
+  .overlay-modal.open { display: flex; }
+  .modal-box {
+    width: 100%; max-width: 500px; background: #0f1626;
+    border: 1.5px solid var(--gold); border-radius: 20px; padding: 22px;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.8);
+  }
+  .mode-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .mode-opt {
+    border: 1px solid var(--border-soft); background: #080c16; border-radius: 11px;
+    padding: 10px; font-size: 0.86rem; font-weight: 700; cursor: pointer; text-align: center; color: var(--muted);
+  }
+  .mode-opt.selected { border-color: var(--gold); background: var(--gold-soft); color: var(--gold-bright); }
+  .pin-dots { display: flex; justify-content: center; gap: 13px; margin: 16px 0; }
+  .pin-dot { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--gold); background: transparent; }
+  .pin-dot.filled { background: var(--gold-bright); }
+  .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; max-width: 280px; margin: 0 auto; }
+  .key-btn {
+    padding: 14px; border-radius: 12px; background: var(--card2); border: 1px solid var(--border-soft);
+    color: #fff; font-size: 1.18rem; font-weight: 800; cursor: pointer;
+  }
+  .key-btn:active { background: var(--gold-soft); border-color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- FIRST-ENTRY ONBOARDING MODAL -->
+<div class="overlay-modal" id="onboardingModal">
+  <div class="modal-box">
+    <div style="text-align:center; margin-bottom:14px;">
+      <img src="neet-comeback-logo.png" onerror="this.onerror=null;this.src='neet-comeback-logo.svg';" alt="NEET Comeback Logo" style="width:68px; height:68px; border-radius:16px; margin-bottom:6px; border:1px solid var(--gold);" />
+      <div><span class="studio-badge">Launched Free by INCRESH STUDIO</span></div>
+      <h2 style="margin:6px 0 3px; font-size:1.38rem; color:#fff;">Welcome to NEET Comeback</h2>
+      <p class="sub-txt" style="margin:0;">Personalize your study mode, target score, start date & privacy PIN.</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:9px;">
+      <div>
+        <label>Student Name</label>
+        <input type="text" id="obName" placeholder="Enter your name" />
+      </div>
+      <div>
+        <label>Target NEET Score (720)</label>
+        <input type="number" id="obTarget" min="300" max="720" value="650" />
+      </div>
+    </div>
+
+    <label>How are you preparing? (Study Mode)</label>
+    <div class="mode-cards" id="obModeGroup">
+      <div class="mode-opt selected" data-val="Self-Study Only" onclick="selectStudyMode('obModeGroup', this)">Self-Study Only</div>
+      <div class="mode-opt" data-val="Online Coaching + Self" onclick="selectStudyMode('obModeGroup', this)">Online + Self-Study</div>
+      <div class="mode-opt" data-val="Offline Coaching + Self" onclick="selectStudyMode('obModeGroup', this)">Offline + Self-Study</div>
+      <div class="mode-opt" data-val="Hybrid (Online + Offline + Self)" onclick="selectStudyMode('obModeGroup', this)">Both Online & Offline</div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:9px;">
+      <div>
+        <label>Coaching / Platform Name (Optional)</label>
+        <input type="text" id="obCoaching" placeholder="e.g., Self / Allen / PW / Aakash" />
+      </div>
+      <div>
+        <label>Starting Date (Today or Future)</label>
+        <input type="date" id="obStartDate" />
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:13px;">
+      <div>
+        <label>Target NEET Exam Date</label>
+        <input type="date" id="obExamDate" value="2027-05-02" />
+      </div>
+      <div>
+        <label>Set 4-Digit App Lock PIN (Optional)</label>
+        <input type="password" id="obPin" maxlength="4" inputmode="numeric" placeholder="e.g., 2027 (blank = off)" />
+      </div>
+    </div>
+
+    <button class="btn btn-gold" style="width:100%;" onclick="completeOnboarding()">Launch NEET Comeback →</button>
+  </div>
+</div>
+
+<!-- PIN LOCK OVERLAY -->
+<div class="overlay-modal" id="pinLockModal">
+  <div class="modal-box" style="text-align:center;">
+    <span class="studio-badge">INCRESH STUDIO Privacy Shield</span>
+    <h3 style="margin:8px 0 3px; font-size:1.28rem;">NEET Comeback Locked</h3>
+    <p class="sub-txt" id="pinLockMsg">Enter your 4-digit PIN to unlock your study data</p>
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+    </div>
+    <div class="keypad">
+      <button class="key-btn" onclick="pressPin('1')">1</button>
+      <button class="key-btn" onclick="pressPin('2')">2</button>
+      <button class="key-btn" onclick="pressPin('3')">3</button>
+      <button class="key-btn" onclick="pressPin('4')">4</button>
+      <button class="key-btn" onclick="pressPin('5')">5</button>
+      <button class="key-btn" onclick="pressPin('6')">6</button>
+      <button class="key-btn" onclick="pressPin('7')">7</button>
+      <button class="key-btn" onclick="pressPin('8')">8</button>
+      <button class="key-btn" onclick="pressPin('9')">9</button>
+      <button class="key-btn" style="font-size:0.86rem;" onclick="clearPinInput()">Clear</button>
+      <button class="key-btn" onclick="pressPin('0')">0</button>
+      <button class="key-btn" style="font-size:0.92rem;" onclick="backspacePin()">⌫</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="brand-wrap">
+    <div class="brand-crest">
+      <img src="neet-comeback-logo.png" onerror="this.onerror=null;this.src='neet-comeback-logo.svg';" alt="NEET Comeback" style="width:100%; height:100%; object-fit:cover;" />
+    </div>
+    <div class="brand">
+      <h1>NEET Comeback</h1>
+      <span class="sub-brand" id="hdrSub">Launched by INCRESH STUDIO</span>
+    </div>
+  </div>
+  <div class="hdr-actions">
+    <div class="badge-pill" id="hdrCountdown">NEET Target</div>
+    <button class="lock-btn" id="hdrLockBtn" onclick="lockAppNow()" title="Lock App">🔒</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- VIEW 1: HOME / READINESS & REALITY ENGINE -->
+  <section id="view-home" class="view active">
+    <div class="card card-gold">
+      <div class="card-title">
+        <span>NEET Comeback — Distance & Readiness Radar</span>
+        <span class="tag tag-high" id="readinessTier">Analyzing...</span>
+      </div>
+      <div class="grid-2" style="align-items:center;">
+        <div>
+          <div class="big-num" id="homeGapText">—</div>
+          <div class="sub-txt" id="homeGapSub">Target vs Current Mock Score</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="big-num" style="color:var(--green);" id="homeEstMarks">0 / 720</div>
+          <div class="sub-txt">Weighted Syllabus Command</div>
+        </div>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="homeProgBar" style="width:0%"></div></div>
+      <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:var(--muted); flex-wrap:wrap; gap:4px;">
+        <span id="homeWeightedPct">0% Weightage Covered</span>
+        <span id="homeDppSummary">0 / 0 DPPs Solved</span>
+      </div>
+
+      <!-- Reality Check Pacing Calculator -->
+      <div class="reality-grid" id="realityPaceBox"></div>
+    </div>
+
+    <!-- Graphical Subject Performance & Readiness Comparison -->
+    <div class="card">
+      <div class="card-title">
+        <span>Subject-Wise Readiness & Latest Mock Graph</span>
+        <span class="tag tag-med">Bio 360 • Chem 180 • Phys 180</span>
+      </div>
+      <div class="sub-graph-wrap">
+        <div class="v-chart-box">
+          <div class="v-bars" id="subjectGraphBars"></div>
+          <div class="legend-row">
+            <span><i class="dot-sq" style="background:var(--gold);"></i>Syllabus Command</span>
+            <span><i class="dot-sq" style="background:var(--green);"></i>Latest Mock Split</span>
+          </div>
+        </div>
+        <div id="subjectMiniCards"></div>
+      </div>
+    </div>
+
+    <!-- Full-Length Mock Test Activity -->
+    <div class="card">
+      <div class="card-title">
+        <span>Full-Length Mock Test Activity</span>
+        <button class="btn btn-sm btn-ghost" onclick="switchView('tests')">Full Paper Log →</button>
+      </div>
+      <div class="grid-3" style="margin-bottom:11px;">
+        <div>
+          <label>Full-Length Paper / Test Series</label>
+          <input type="text" id="qTestName" placeholder="e.g., Full Syllabus Mock 01" />
+        </div>
+        <div>
+          <label>Marks Scored (out of 720)</label>
+          <input type="number" id="qTestScore" min="-180" max="720" placeholder="e.g., 560" />
+        </div>
+        <div>
+          <label>Test Date</label>
+          <input type="date" id="qTestDate" />
+        </div>
+      </div>
+      <button class="btn btn-gold" style="width:100%;" onclick="quickAddTest()">+ Log Full-Length Paper & Recalculate Gap</button>
+      <div class="chart-bars" id="homeTestChart"></div>
+      <div class="sub-txt" id="homeTestInsight" style="margin-top:8px;">Log full-length tests to measure real score velocity toward your NEET goal.</div>
+    </div>
+
+    <!-- High-Yield Focus & Spaced Revision Due -->
+    <div class="grid-2 grid-2-sm1">
+      <div class="card">
+        <div class="card-title"><span>High-Weightage Priority Queue</span><span class="tag tag-high">10-Paper Data</span></div>
+        <div id="homeHighYieldList"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Due for Active Revision</span><span class="tag tag-warn" id="dueRevCount">0</span></div>
+        <div id="homeDueRevList"></div>
+      </div>
+    </div>
+
+    <!-- INCRESH STUDIO Brand Showcase with WhatsApp Contact -->
+    <div class="studio-promo">
+      <span class="studio-badge">Free Aspirant Edition • Launched by INCRESH STUDIO</span>
+      <div class="studio-title">INCRESH STUDIO — Digital & Institutional Solutions</div>
+      <p class="sub-txt" style="max-width:680px; margin:0 auto;">
+        Built for focused NEET aspirants with zero ads and 100% offline privacy. Need custom software, apps, or branding for your school, coaching center, shop, or personal brand? We deliver:
+      </p>
+      <div class="studio-services">
+        <span class="srv-pill">Custom Web & Android Apps (PWA / APK)</span>
+        <span class="srv-pill">Offline Billing & Inventory Systems</span>
+        <span class="srv-pill">School & Coaching Management Suites</span>
+        <span class="srv-pill">Digital Catalogs & Smart QR Standees</span>
+        <span class="srv-pill">Brand Identity, Posters & Promo Reels</span>
+      </div>
+      <div class="wa-box">
+        <a class="btn btn-wa" href="https://wa.me/919593878107?text=Hello%20INCRESH%20STUDIO%2C%20I%20used%20NEET%20Comeback%20and%20want%20to%20connect." target="_blank" rel="noopener">
+          💬 WhatsApp: +91 95938 78107
+        </a>
+        <span style="font-size:0.84rem; color:var(--gold-bright); font-weight:800;">
+          INCRESH STUDIO • Murshidabad, West Bengal
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: SYLLABUS BY WEIGHTAGE -->
+  <section id="view-syllabus" class="view">
+    <div class="card" style="padding:12px 13px;">
+      <div class="tabs-bar" id="subTabs">
+        <button class="chip active" onclick="setSubjectFilter('All', this)">All (82)</button>
+        <button class="chip" onclick="setSubjectFilter('Biology', this)">Biology (32)</button>
+        <button class="chip" onclick="setSubjectFilter('Chemistry', this)">Chemistry (22)</button>
+        <button class="chip" onclick="setSubjectFilter('Physics', this)">Physics (28)</button>
+      </div>
+      <div class="grid-2">
+        <div>
+          <select id="sortMode" onchange="renderChapters()">
+            <option value="weight_desc">Sort: Highest NEET Weightage (2021–26)</option>
+            <option value="recent_desc">Sort: Recent Trend (2024–2026)</option>
+            <option value="pending_first">Sort: Unfinished High-Yield First</option>
+            <option value="dpp_pending">Sort: Pending DPP Backlog</option>
+          </select>
+        </div>
+        <div>
+          <input type="text" id="chSearch" placeholder="Search chapter name..." oninput="renderChapters()" />
+        </div>
+      </div>
+    </div>
+    <div id="chapterList"></div>
+  </section>
+
+  <!-- VIEW 3: CUSTOM DPP STUDIO & TRACKER -->
+  <section id="view-dpp" class="view">
+    <div class="card card-gold">
+      <div class="card-title"><span>Custom DPP & Practice Sheet Studio</span><span class="tag tag-med">Any Coaching / Self</span></div>
+      <div class="grid-2" style="margin-bottom:9px;">
+        <div>
+          <label>Subject</label>
+          <select id="dppSubSelect" onchange="populateDppChapters()"></select>
+        </div>
+        <div>
+          <label>Chapter</label>
+          <select id="dppChSelect"></select>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-bottom:11px;">
+        <div>
+          <label>DPP / Module Name</label>
+          <input type="text" id="dppLabel" placeholder="e.g., Coaching DPP / Module / PYQ" />
+        </div>
+        <div>
+          <label>Total DPPs Assigned (Credits)</label>
+          <input type="number" id="dppTotalInput" min="1" max="200" value="5" />
+        </div>
+        <div>
+          <label>Completed So Far</label>
+          <input type="number" id="dppDoneInput" min="0" max="200" value="0" />
+        </div>
+      </div>
+      <button class="btn btn-gold" style="width:100%;" onclick="saveCustomDpp()">Save / Update Chapter DPP Target</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Active DPP Progress Tracker</span><span id="dppOverallStat" class="tag tag-ok">0 / 0</span></div>
+      <div id="dppTrackerList"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: FULL-LENGTH MOCK TESTS & MISTAKE ANALYZER -->
+  <section id="view-tests" class="view">
+    <div class="card card-gold">
+      <div class="card-title"><span>Full-Length Mock Test Entry</span><span class="tag tag-high">720 Marks Pattern</span></div>
+      <div class="grid-2" style="margin-bottom:9px;">
+        <div>
+          <label>Full-Length Paper Title</label>
+          <input type="text" id="tName" placeholder="e.g., FST-04 / Major Test Series" />
+        </div>
+        <div>
+          <label>Date</label>
+          <input type="date" id="tDate" />
+        </div>
+      </div>
+      <div class="grid-3" style="margin-bottom:9px;">
+        <div>
+          <label>Biology (out of 360)</label>
+          <input type="number" id="tBio" placeholder="e.g., 320" />
+        </div>
+        <div>
+          <label>Chemistry (out of 180)</label>
+          <input type="number" id="tChem" placeholder="e.g., 145" />
+        </div>
+        <div>
+          <label>Physics (out of 180)</label>
+          <input type="number" id="tPhys" placeholder="e.g., 130" />
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:11px;">
+        <div>
+          <label>Total Score (auto-calculates if blank)</label>
+          <input type="number" id="tTotal" placeholder="e.g., 595" />
+        </div>
+        <div>
+          <label>Primary Mistake Pattern</label>
+          <select id="tReason">
+            <option value="Conceptual Gap">Conceptual Gap</option>
+            <option value="NCERT Line / Exception Missed">NCERT Line / Exception Missed</option>
+            <option value="Calculation / Silly Mistake">Calculation / Silly Mistake</option>
+            <option value="Time Management / OMR">Time Management / OMR Error</option>
+            <option value="Excessive Negative Guessing">Excessive Negative Guessing (-1)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-gold" style="width:100%;" onclick="addFullTest()">Save Full-Length Test Record</button>
+    </div>
+    <div id="testHistoryList"></div>
+  </section>
+
+  <!-- VIEW 5: SETTINGS, REALITY PLANNER, ESSENTIALS & SECURITY -->
+  <section id="view-tools" class="view">
+    <div class="card card-gold">
+      <div class="card-title"><span>Aspirant Profile & Reality Study Planner</span><span class="tag tag-ok">Personalized</span></div>
+      <div class="grid-2" style="margin-bottom:9px;">
+        <div>
+          <label>Student Name</label>
+          <input type="text" id="cfgName" placeholder="Your Name" />
+        </div>
+        <div>
+          <label>Target NEET Score (out of 720)</label>
+          <input type="number" id="cfgTargetScore" min="300" max="720" value="650" />
+        </div>
+      </div>
+
+      <label>Preparation Mode</label>
+      <div class="mode-cards" id="cfgModeGroup">
+        <div class="mode-opt" data-val="Self-Study Only" onclick="selectStudyMode('cfgModeGroup', this)">Self-Study Only</div>
+        <div class="mode-opt" data-val="Online Coaching + Self" onclick="selectStudyMode('cfgModeGroup', this)">Online + Self-Study</div>
+        <div class="mode-opt" data-val="Offline Coaching + Self" onclick="selectStudyMode('cfgModeGroup', this)">Offline + Self-Study</div>
+        <div class="mode-opt" data-val="Hybrid (Online + Offline + Self)" onclick="selectStudyMode('cfgModeGroup', this)">Both Online & Offline</div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:9px;">
+        <div>
+          <label>Coaching / Platform Name</label>
+          <input type="text" id="cfgCoaching" placeholder="e.g., Self-Study / Allen / Aakash / PW" />
+        </div>
+        <div>
+          <label>Prep Start Date (e.g., Today or Jan 1)</label>
+          <input type="date" id="cfgStartDate" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:11px;">
+        <div>
+          <label>Target NEET Exam Date</label>
+          <input type="date" id="cfgExamDate" value="2027-05-02" />
+        </div>
+        <div>
+          <label>App Lock 4-Digit PIN (blank to disable)</label>
+          <input type="password" id="cfgPin" maxlength="4" inputmode="numeric" placeholder="4-digit PIN" />
+        </div>
+      </div>
+
+      <button class="btn btn-gold" style="width:100%;" onclick="saveSettings()">Save Settings & Recalculate Reality Pace</button>
+    </div>
+
+    <!-- NEET Exam Sitting & Focus Timer -->
+    <div class="card">
+      <div class="card-title"><span>NEET Exam Sitting & Deep Focus Timer</span><span class="tag tag-med">180m Paper / 50m Block</span></div>
+      <div style="text-align:center; padding:8px 0;">
+        <div class="big-num" id="timerDisplay" style="font-size:2.35rem; font-variant-numeric:tabular-nums; color:var(--gold-bright);">50:00</div>
+        <div style="display:flex; justify-content:center; gap:9px; margin-top:11px; flex-wrap:wrap;">
+          <button class="btn btn-sm btn-ghost" onclick="setTimerPreset(50)">50m Study</button>
+          <button class="btn btn-sm btn-ghost" onclick="setTimerPreset(90)">90m Block</button>
+          <button class="btn btn-sm btn-ghost" onclick="setTimerPreset(180)">180m NEET Paper</button>
+          <button class="btn btn-sm btn-gold" onclick="toggleTimer()" id="timerToggleBtn">Start</button>
+          <button class="btn btn-sm btn-danger" onclick="resetTimer()">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Formula / Recall Scratchpad -->
+    <div class="card">
+      <div class="card-title"><span>Quick Mistake & NCERT Exception Scratchpad</span><span class="tag tag-high">Auto-Saved</span></div>
+      <textarea id="quickScratchpad" rows="4" placeholder="Write high-yield NCERT exceptions, Physics formulas, or negative-marking traps to review before every mock test..." oninput="saveScratchpad(this.value)"></textarea>
+    </div>
+
+    <!-- JSON Backup & Restore -->
+    <div class="card card-gold">
+      <div class="card-title"><span>Offline Data Backup & Restore</span><span class="tag tag-ok">100% Device Local</span></div>
+      <p class="sub-txt" style="margin-top:0;">Your entire syllabus, DPP credits, scratchpad, and mock history stay privately on this device. Use <strong>Download JSON</strong> or <strong>Copy JSON</strong> for instant offline backup, and restore anytime via file or paste.</p>
+      <div class="grid-2" style="margin-bottom:9px;">
+        <button class="btn btn-gold" onclick="exportBackup()">⬇ Download JSON File</button>
+        <button class="btn btn-ghost" onclick="copyBackupJson()">📋 Copy Backup JSON</button>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <button class="btn btn-ghost" onclick="openImportModal()">📥 Paste & Restore JSON</button>
+        <label class="btn btn-ghost" style="margin:0; cursor:pointer;">
+          📂 Import .json File
+          <input type="file" accept=".json,application/json,text/plain" style="display:none;" onchange="importBackup(event)" />
+        </label>
+      </div>
+      <label>Live Backup Snapshot (Read-Only)</label>
+      <textarea id="backupJsonBox" rows="4" readonly style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;"></textarea>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="sub-txt" style="margin:0; font-size:0.78rem;">Need a clean slate? Auto-exports backup before resetting.</span>
+        <button class="btn btn-danger btn-sm" onclick="resetAndStartFresh()">♻ Export & Start Fresh</button>
+      </div>
+    </div>
+
+    <!-- INCRESH STUDIO Footer Card in Settings -->
+    <div class="studio-promo">
+      <span class="studio-badge">Launched Free by INCRESH STUDIO</span>
+      <div class="studio-title">INCRESH STUDIO</div>
+      <p class="sub-txt" style="margin:4px 0 10px;">Custom Offline Apps, School & Coaching Portals, Shop Billing Software, Digital Catalogs, QR Systems & Promotional Media.</p>
+      <div class="wa-box" style="margin-top:8px; padding-top:10px;">
+        <a class="btn btn-wa btn-sm" href="https://wa.me/919593878107?text=Hello%20INCRESH%20STUDIO%2C%20I%20want%20to%20inquire%20about%20a%20project." target="_blank" rel="noopener">
+          💬 WhatsApp: +91 95938 78107
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- JSON PASTE RESTORE MODAL -->
+<div class="overlay-modal" id="importJsonModal">
+  <div class="modal-box">
+    <div class="card-title">
+      <span>Restore Backup from JSON</span>
+      <button class="btn btn-sm btn-ghost" onclick="closeImportModal()">✕</button>
+    </div>
+    <p class="sub-txt" style="margin-top:0;">Paste your saved NEET Comeback backup JSON below. It will be validated before replacing current local data.</p>
+    <textarea id="importJsonTextarea" rows="8" placeholder='{"app":"NEET_COMEBACK","data":{...}}'></textarea>
+    <div style="display:flex; gap:9px; margin-top:11px;">
+      <button class="btn btn-gold" style="flex:1;" onclick="restoreFromJsonText(document.getElementById('importJsonTextarea').value)">Validate & Restore Data</button>
+      <button class="btn btn-ghost" onclick="closeImportModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-banner" id="appToast"></div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-view="home" onclick="switchView('home')"><span class="nav-ico">📊</span>Home</button>
+  <button class="nav-btn" data-view="syllabus" onclick="switchView('syllabus')"><span class="nav-ico">📚</span>Weightage</button>
+  <button class="nav-btn" data-view="dpp" onclick="switchView('dpp')"><span class="nav-ico">🎯</span>DPP Studio</button>
+  <button class="nav-btn" data-view="tests" onclick="switchView('tests')"><span class="nav-ico">📝</span>Mock Tests</button>
+  <button class="nav-btn" data-view="tools" onclick="switchView('tools')"><span class="nav-ico">⚙️</span>Settings</button>
+</nav>
+
+<script>
+const WEIGHTAGE_DB = {"Biology": [{"id": "bio_1", "subject": "Biology", "name": "Molecular Basis of Inheritance", "counts": [2, 8, 6, 6, 8, 8, 7, 8, 6, 9], "total10": 68, "avgQ": 6.8, "recent3": 16}, {"id": "bio_2", "subject": "Biology", "name": "Principles of Inheritance & Variation", "counts": [3, 3, 6, 8, 5, 6, 6, 6, 6, 2], "total10": 51, "avgQ": 5.1, "recent3": 12}, {"id": "bio_3", "subject": "Biology", "name": "Human Reproduction", "counts": [4, 5, 6, 4, 3, 2, 3, 3, 3, 3], "total10": 36, "avgQ": 3.6, "recent3": 15}, {"id": "bio_4", "subject": "Biology", "name": "Biotechnology: Principles and Processes", "counts": [4, 6, 5, 3, 4, 5, 5, 5, 6, 6], "total10": 49, "avgQ": 4.9, "recent3": 15}, {"id": "bio_5", "subject": "Biology", "name": "Biomolecules", "counts": [2, 4, 5, 8, 5, 4, 4, 3, 4, 4], "total10": 43, "avgQ": 4.3, "recent3": 11}, {"id": "bio_6", "subject": "Biology", "name": "Human Health and Disease", "counts": [4, 5, 5, 2, 3, 3, 2, 2, 2, 1], "total10": 29, "avgQ": 2.9, "recent3": 14}, {"id": "bio_7", "subject": "Biology", "name": "Morphology of Flowering Plants", "counts": [3, 4, 5, 3, 3, 3, 3, 3, 3, 2], "total10": 32, "avgQ": 3.2, "recent3": 12}, {"id": "bio_8", "subject": "Biology", "name": "Biodiversity and Conservation", "counts": [1, 2, 5, 3, 2, 2, 1, 2, 1, 0], "total10": 19, "avgQ": 1.9, "recent3": 8}, {"id": "bio_9", "subject": "Biology", "name": "Cell Cycle and Cell Division", "counts": [2, 1, 4, 2, 6, 5, 4, 5, 5, 5], "total10": 39, "avgQ": 3.9, "recent3": 7}, {"id": "bio_10", "subject": "Biology", "name": "Ecosystem", "counts": [2, 4, 4, 3, 2, 3, 3, 3, 6, 3], "total10": 33, "avgQ": 3.3, "recent3": 10}, {"id": "bio_11", "subject": "Biology", "name": "Animal Kingdom", "counts": [3, 4, 4, 4, 4, 2, 2, 3, 2, 4], "total10": 32, "avgQ": 3.2, "recent3": 11}, {"id": "bio_12", "subject": "Biology", "name": "Biotechnology and its Applications", "counts": [1, 2, 4, 5, 1, 2, 3, 3, 2, 6], "total10": 29, "avgQ": 2.9, "recent3": 7}, {"id": "bio_13", "subject": "Biology", "name": "Cell - The Unit of Life", "counts": [7, 5, 4, 4, 2, 2, 3, 2, 2, 4], "total10": 35, "avgQ": 3.5, "recent3": 16}, {"id": "bio_14", "subject": "Biology", "name": "Evolution", "counts": [6, 1, 4, 2, 1, 2, 2, 2, 2, 2], "total10": 24, "avgQ": 2.4, "recent3": 11}, {"id": "bio_15", "subject": "Biology", "name": "Structural Organisation in Animals", "counts": [2, 4, 3, 4, 4, 4, 3, 3, 6, 4], "total10": 37, "avgQ": 3.7, "recent3": 9}, {"id": "bio_16", "subject": "Biology", "name": "Anatomy of Flowering Plants", "counts": [0, 1, 3, 4, 3, 3, 3, 3, 3, 3], "total10": 26, "avgQ": 2.6, "recent3": 4}, {"id": "bio_17", "subject": "Biology", "name": "Photosynthesis in Higher Plants", "counts": [5, 2, 3, 4, 3, 3, 4, 2, 2, 2], "total10": 30, "avgQ": 3.0, "recent3": 10}, {"id": "bio_18", "subject": "Biology", "name": "Plant Growth and Development", "counts": [3, 2, 3, 1, 3, 3, 3, 3, 3, 3], "total10": 27, "avgQ": 2.7, "recent3": 8}, {"id": "bio_19", "subject": "Biology", "name": "Organisms and Populations", "counts": [4, 3, 2, 5, 4, 4, 3, 3, 1, 5], "total10": 34, "avgQ": 3.4, "recent3": 9}, {"id": "bio_20", "subject": "Biology", "name": "Reproductive Health", "counts": [2, 1, 2, 2, 3, 4, 2, 2, 2, 3], "total10": 23, "avgQ": 2.3, "recent3": 5}, {"id": "bio_21", "subject": "Biology", "name": "Sexual Reproduction in Flowering Plants", "counts": [4, 4, 2, 3, 3, 3, 3, 3, 3, 3], "total10": 31, "avgQ": 3.1, "recent3": 10}, {"id": "bio_22", "subject": "Biology", "name": "Body Fluids and Circulation", "counts": [4, 1, 2, 2, 2, 2, 2, 1, 1, 2], "total10": 19, "avgQ": 1.9, "recent3": 7}, {"id": "bio_23", "subject": "Biology", "name": "Excretory Products and their Elimination", "counts": [1, 1, 2, 2, 2, 2, 1, 2, 1, 0], "total10": 14, "avgQ": 1.4, "recent3": 4}, {"id": "bio_24", "subject": "Biology", "name": "Neural Control and Coordination", "counts": [0, 0, 2, 1, 2, 2, 1, 2, 1, 0], "total10": 11, "avgQ": 1.1, "recent3": 2}, {"id": "bio_25", "subject": "Biology", "name": "Respiration in Plants", "counts": [1, 1, 2, 3, 2, 2, 2, 2, 2, 1], "total10": 18, "avgQ": 1.8, "recent3": 4}, {"id": "bio_26", "subject": "Biology", "name": "Breathing and Exchange of Gases", "counts": [1, 1, 2, 2, 1, 1, 2, 2, 2, 2], "total10": 16, "avgQ": 1.6, "recent3": 4}, {"id": "bio_27", "subject": "Biology", "name": "Locomotion and Movement", "counts": [5, 0, 2, 2, 2, 1, 3, 1, 2, 3], "total10": 21, "avgQ": 2.1, "recent3": 7}, {"id": "bio_28", "subject": "Biology", "name": "Biological Classification", "counts": [5, 2, 2, 1, 0, 0, 3, 3, 4, 1], "total10": 21, "avgQ": 2.1, "recent3": 9}, {"id": "bio_29", "subject": "Biology", "name": "Chemical Coordination and Integration", "counts": [3, 5, 1, 2, 2, 2, 1, 1, 1, 1], "total10": 19, "avgQ": 1.9, "recent3": 9}, {"id": "bio_30", "subject": "Biology", "name": "Plant Kingdom", "counts": [2, 5, 1, 1, 3, 2, 3, 2, 2, 4], "total10": 25, "avgQ": 2.5, "recent3": 8}, {"id": "bio_31", "subject": "Biology", "name": "Microbes in Human Welfare", "counts": [1, 3, 1, 3, 0, 0, 1, 0, 0, 1], "total10": 10, "avgQ": 1.0, "recent3": 5}, {"id": "bio_32", "subject": "Biology", "name": "The Living World", "counts": [3, 0, 0, 0, 0, 2, 1, 1, 1, 1], "total10": 9, "avgQ": 0.9, "recent3": 3}], "Chemistry": [{"id": "che_1", "subject": "Chemistry", "name": "Organic Chemistry - Some Basic Principles And Techniques", "counts": [4, 2, 4, 4, 2, 2, 2, 1, 2, 2], "total10": 25, "avgQ": 2.5, "recent3": 10}, {"id": "che_2", "subject": "Chemistry", "name": "Chemical Bonding and Molecular Structure", "counts": [2, 3, 3, 4, 2, 3, 2, 2, 2, 4], "total10": 27, "avgQ": 2.7, "recent3": 8}, {"id": "che_3", "subject": "Chemistry", "name": "Chemical Kinetics", "counts": [2, 3, 3, 3, 2, 2, 2, 2, 2, 2], "total10": 23, "avgQ": 2.3, "recent3": 8}, {"id": "che_4", "subject": "Chemistry", "name": "Coordination Compounds", "counts": [6, 4, 3, 3, 2, 2, 3, 2, 2, 1], "total10": 28, "avgQ": 2.8, "recent3": 13}, {"id": "che_5", "subject": "Chemistry", "name": "Equilibrium", "counts": [2, 3, 3, 2, 2, 2, 2, 2, 2, 1], "total10": 21, "avgQ": 2.1, "recent3": 8}, {"id": "che_6", "subject": "Chemistry", "name": "The d and f Block Elements", "counts": [5, 1, 3, 4, 2, 2, 2, 2, 2, 3], "total10": 26, "avgQ": 2.6, "recent3": 9}, {"id": "che_7", "subject": "Chemistry", "name": "Some Basic Concepts Of Chemistry", "counts": [1, 2, 3, 2, 2, 1, 1, 1, 1, 1], "total10": 15, "avgQ": 1.5, "recent3": 6}, {"id": "che_8", "subject": "Chemistry", "name": "Thermodynamics", "counts": [3, 1, 3, 3, 1, 1, 1, 1, 1, 2], "total10": 17, "avgQ": 1.7, "recent3": 7}, {"id": "che_9", "subject": "Chemistry", "name": "The p-Block Elements (XII)", "counts": [0, 1, 3, 0, 1, 0, 2, 2, 2, 3], "total10": 14, "avgQ": 1.4, "recent3": 4}, {"id": "che_10", "subject": "Chemistry", "name": "Alcohols, Phenols and Ethers", "counts": [0, 1, 2, 0, 3, 3, 2, 4, 2, 1], "total10": 18, "avgQ": 1.8, "recent3": 3}, {"id": "che_11", "subject": "Chemistry", "name": "Aldehydes, Ketones and Carboxylic Acids", "counts": [3, 3, 2, 4, 5, 3, 4, 3, 5, 4], "total10": 36, "avgQ": 3.6, "recent3": 8}, {"id": "che_12", "subject": "Chemistry", "name": "Haloalkanes and Haloarenes", "counts": [0, 2, 2, 2, 1, 3, 2, 2, 3, 2], "total10": 19, "avgQ": 1.9, "recent3": 4}, {"id": "che_13", "subject": "Chemistry", "name": "Amines", "counts": [3, 2, 2, 3, 2, 2, 2, 2, 1, 2], "total10": 21, "avgQ": 2.1, "recent3": 7}, {"id": "che_14", "subject": "Chemistry", "name": "Classification of Elements and Periodicity in Properties", "counts": [2, 2, 2, 2, 1, 2, 1, 1, 2, 0], "total10": 15, "avgQ": 1.5, "recent3": 6}, {"id": "che_15", "subject": "Chemistry", "name": "Electrochemistry", "counts": [2, 1, 2, 1, 2, 2, 2, 2, 2, 2], "total10": 18, "avgQ": 1.8, "recent3": 5}, {"id": "che_16", "subject": "Chemistry", "name": "Structure of Atom", "counts": [1, 2, 2, 2, 1, 2, 1, 2, 2, 1], "total10": 16, "avgQ": 1.6, "recent3": 5}, {"id": "che_17", "subject": "Chemistry", "name": "Hydrocarbons", "counts": [2, 5, 2, 2, 1, 1, 2, 2, 1, 2], "total10": 20, "avgQ": 2.0, "recent3": 9}, {"id": "che_18", "subject": "Chemistry", "name": "Solutions", "counts": [2, 3, 2, 3, 1, 1, 1, 1, 1, 2], "total10": 17, "avgQ": 1.7, "recent3": 7}, {"id": "che_19", "subject": "Chemistry", "name": "Salt Analysis", "counts": [0, 1, 2, 2, null, null, null, null, null, null], "total10": 5, "avgQ": 1.2, "recent3": 3}, {"id": "che_20", "subject": "Chemistry", "name": "Biomolecules", "counts": [2, 2, 1, 1, 1, 1, 0, 1, 1, 1], "total10": 11, "avgQ": 1.1, "recent3": 5}, {"id": "che_21", "subject": "Chemistry", "name": "Redox Reactions", "counts": [1, 1, 1, 1, 1, 1, 2, 1, 1, 1], "total10": 11, "avgQ": 1.1, "recent3": 3}, {"id": "che_22", "subject": "Chemistry", "name": "The p-Block Elements (XI)", "counts": [1, 0, 0, 2, 2, 2, 2, 2, 2, 0], "total10": 13, "avgQ": 1.3, "recent3": 1}], "Physics": [{"id": "phy_1", "subject": "Physics", "name": "Current Electricity", "counts": [1, 3, 4, 4, 5, 4, 3, 4, 4, 4], "total10": 36, "avgQ": 3.6, "recent3": 8}, {"id": "phy_2", "subject": "Physics", "name": "Electrostatic Potential and Capacitance", "counts": [4, 2, 4, 1, 2, 2, 3, 3, 3, 4], "total10": 28, "avgQ": 2.8, "recent3": 10}, {"id": "phy_3", "subject": "Physics", "name": "Magnetism and Matter", "counts": [0, 0, 4, 3, 1, 1, 0, 2, 1, 0], "total10": 12, "avgQ": 1.2, "recent3": 4}, {"id": "phy_4", "subject": "Physics", "name": "Semiconductor Electronics", "counts": [2, 2, 3, 3, 3, 3, 4, 3, 3, 3], "total10": 29, "avgQ": 2.9, "recent3": 7}, {"id": "phy_5", "subject": "Physics", "name": "Units and Measurement", "counts": [3, 3, 3, 2, 2, 2, 4, 2, 2, 3], "total10": 26, "avgQ": 2.6, "recent3": 9}, {"id": "phy_6", "subject": "Physics", "name": "Alternating Current", "counts": [1, 1, 2, 1, 4, 4, 2, 1, 3, 3], "total10": 22, "avgQ": 2.2, "recent3": 4}, {"id": "phy_7", "subject": "Physics", "name": "Ray Optics and Optical Instruments", "counts": [2, 2, 2, 3, 3, 4, 3, 2, 2, 4], "total10": 27, "avgQ": 2.7, "recent3": 6}, {"id": "phy_8", "subject": "Physics", "name": "Atoms", "counts": [2, 1, 2, 1, 3, 3, 1, 1, 1, null], "total10": 15, "avgQ": 1.7, "recent3": 5}, {"id": "phy_9", "subject": "Physics", "name": "Dual Nature of Radiation and Matter", "counts": [3, 3, 2, 2, 1, 2, 2, 2, 2, 2], "total10": 21, "avgQ": 2.1, "recent3": 8}, {"id": "phy_10", "subject": "Physics", "name": "Electromagnetic Waves", "counts": [2, 2, 2, 2, 1, 2, 2, 2, 2, 2], "total10": 19, "avgQ": 1.9, "recent3": 6}, {"id": "phy_11", "subject": "Physics", "name": "Gravitation", "counts": [2, 2, 2, 2, 2, 2, 1, 2, 1, 2], "total10": 18, "avgQ": 1.8, "recent3": 6}, {"id": "phy_12", "subject": "Physics", "name": "Laws of Motion", "counts": [1, 2, 2, 1, 2, 2, 0, 2, 1, 1], "total10": 14, "avgQ": 1.4, "recent3": 5}, {"id": "phy_13", "subject": "Physics", "name": "Systems of Particles and Rotational Motion", "counts": [3, 3, 2, 2, 1, 2, 4, 2, 1, 2], "total10": 22, "avgQ": 2.2, "recent3": 8}, {"id": "phy_14", "subject": "Physics", "name": "Work, Energy and Power", "counts": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2], "total10": 20, "avgQ": 2.0, "recent3": 6}, {"id": "phy_15", "subject": "Physics", "name": "Oscillations", "counts": [2, 2, 2, 1, 1, 1, 1, 1, 3, 2], "total10": 16, "avgQ": 1.6, "recent3": 6}, {"id": "phy_16", "subject": "Physics", "name": "Wave Optics", "counts": [0, 2, 2, 2, 1, 0, 1, 2, 2, 0], "total10": 12, "avgQ": 1.2, "recent3": 4}, {"id": "phy_17", "subject": "Physics", "name": "Motion in A Plane", "counts": [0, 0, 1, 2, 2, 3, 1, 1, 1, 2], "total10": 13, "avgQ": 1.3, "recent3": 1}, {"id": "phy_18", "subject": "Physics", "name": "Mechanical Properties of Fluids", "counts": [2, 1, 1, 2, 2, 2, 2, 3, 2, 1], "total10": 18, "avgQ": 1.8, "recent3": 4}, {"id": "phy_19", "subject": "Physics", "name": "Moving Charges and Magnetism", "counts": [2, 3, 1, 0, 2, 2, 3, 2, 4, 4], "total10": 23, "avgQ": 2.3, "recent3": 6}, {"id": "phy_20", "subject": "Physics", "name": "Electromagnetic Induction", "counts": [3, 1, 1, 3, 1, 1, 2, 3, 1, 1], "total10": 17, "avgQ": 1.7, "recent3": 5}, {"id": "phy_21", "subject": "Physics", "name": "Kinetic Theory of Gases", "counts": [2, 2, 1, 1, 1, 1, 1, 1, 1, 1], "total10": 12, "avgQ": 1.2, "recent3": 5}, {"id": "phy_22", "subject": "Physics", "name": "Mechanical Properties of Solids", "counts": [0, 0, 1, 0, 1, 1, 1, 0, 0, 0], "total10": 4, "avgQ": 0.4, "recent3": 1}, {"id": "phy_23", "subject": "Physics", "name": "Thermodynamics", "counts": [2, 1, 1, 1, 1, 1, 1, 1, 1, 0], "total10": 10, "avgQ": 1.0, "recent3": 4}, {"id": "phy_24", "subject": "Physics", "name": "Motion in A Straight Line", "counts": [1, 2, 1, 2, 2, 0, 2, 2, 2, 1], "total10": 15, "avgQ": 1.5, "recent3": 4}, {"id": "phy_25", "subject": "Physics", "name": "Nuclei", "counts": [1, 0, 1, 2, 1, 0, 2, 2, 2, 3], "total10": 14, "avgQ": 1.4, "recent3": 2}, {"id": "phy_26", "subject": "Physics", "name": "Thermal Properties of Matter", "counts": [1, 1, 1, 0, 0, 0, 0, 0, 1, 1], "total10": 5, "avgQ": 0.5, "recent3": 3}, {"id": "phy_27", "subject": "Physics", "name": "Electric Charges and Fields", "counts": [0, 1, 0, 3, 2, 2, 1, 1, 1, 2], "total10": 13, "avgQ": 1.3, "recent3": 1}, {"id": "phy_28", "subject": "Physics", "name": "Waves", "counts": [1, 1, 0, 1, 1, 1, 1, 1, 1, 0], "total10": 8, "avgQ": 0.8, "recent3": 2}]};
+
+const STORAGE_KEY = "neet_comeback_incresh_v3";
+
+function todayISO() {
+  const d = new Date();
+  const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 10);
+}
+
+function showToast(msg) {
+  const el = document.getElementById("appToast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function defaultState() {
+  return {
+    onboarded: false,
+    settings: {
+      studentName: "",
+      studyMode: "Self-Study Only",
+      coachingName: "",
+      targetScore: 650,
+      startDate: todayISO(),
+      examDate: "2027-05-02",
+      pin: ""
+    },
+    scratchpad: "",
+    progress: {},
+    tests: []
+  };
+}
+
+let state = loadState();
+let currentSubFilter = "All";
+let pinBuffer = "";
+
+function buildBackupEnvelope() {
+  return {
+    app: "NEET_COMEBACK",
+    studio: "INCRESH STUDIO",
+    schemaVersion: 3,
+    exportedAt: new Date().toISOString(),
+    data: state
+  };
+}
+
+function updateBackupPreview() {
+  const box = document.getElementById("backupJsonBox");
+  if (box) {
+    box.value = JSON.stringify(buildBackupEnvelope(), null, 2);
+  }
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("neet_comeback_incresh_v2");
+    if (!raw) return defaultState();
+    const rawParsed = JSON.parse(raw);
+    const parsed = (rawParsed && rawParsed.data && rawParsed.data.settings) ? rawParsed.data : rawParsed;
+    return {
+      ...defaultState(),
+      ...parsed,
+      settings: { ...defaultState().settings, ...(parsed.settings || {}) }
+    };
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    showToast("Storage warning: please export JSON backup");
+  }
+  refreshAll();
+  updateBackupPreview();
+}
+
+function getChProg(id) {
+  if (!state.progress[id]) {
+    state.progress[id] = { ncert: false, recall: false, pyq: false, revised: false, dppTotal: 0, dppDone: 0, dppLabel: "DPP", lastRev: "" };
+  }
+  return state.progress[id];
+}
+
+function allChaptersFlat() {
+  return [...WEIGHTAGE_DB.Biology, ...WEIGHTAGE_DB.Chemistry, ...WEIGHTAGE_DB.Physics];
+}
+
+/* Onboarding & Study Mode Helpers */
+function selectStudyMode(groupId, el) {
+  document.querySelectorAll(`#${groupId} .mode-opt`).forEach(x => x.classList.remove("selected"));
+  el.classList.add("selected");
+}
+
+function getSelectedStudyMode(groupId) {
+  const sel = document.querySelector(`#${groupId} .mode-opt.selected`);
+  return sel ? sel.getAttribute("data-val") : "Self-Study Only";
+}
+
+function setSelectedStudyMode(groupId, val) {
+  document.querySelectorAll(`#${groupId} .mode-opt`).forEach(x => {
+    x.classList.toggle("selected", x.getAttribute("data-val") === val);
+  });
+}
+
+function initEntryModals() {
+  document.getElementById("obStartDate").value = state.settings.startDate || todayISO();
+  if (!state.onboarded) {
+    document.getElementById("onboardingModal").classList.add("open");
+  } else if (state.settings.pin && state.settings.pin.length === 4) {
+    document.getElementById("pinLockModal").classList.add("open");
+  }
+}
+
+function completeOnboarding() {
+  const name = document.getElementById("obName").value.trim();
+  const target = Math.max(200, Math.min(720, Number(document.getElementById("obTarget").value || 650)));
+  const mode = getSelectedStudyMode("obModeGroup");
+  const coaching = document.getElementById("obCoaching").value.trim();
+  const startDate = document.getElementById("obStartDate").value || todayISO();
+  const examDate = document.getElementById("obExamDate").value || "2027-05-02";
+  const pinRaw = document.getElementById("obPin").value.trim();
+  const pin = /^\d{4}$/.test(pinRaw) ? pinRaw : "";
+
+  state.settings = { studentName: name, studyMode: mode, coachingName: coaching, targetScore: target, startDate, examDate, pin };
+  state.onboarded = true;
+  saveState();
+  loadSettingsForm();
+  document.getElementById("onboardingModal").classList.remove("open");
+}
+
+/* PIN Lock Logic */
+function updatePinDots() {
+  const dots = document.querySelectorAll("#pinDots .pin-dot");
+  dots.forEach((d, idx) => d.classList.toggle("filled", idx < pinBuffer.length));
+}
+
+function pressPin(digit) {
+  if (pinBuffer.length >= 4) return;
+  pinBuffer += digit;
+  updatePinDots();
+  if (pinBuffer.length === 4) {
+    if (pinBuffer === state.settings.pin) {
+      pinBuffer = "";
+      updatePinDots();
+      document.getElementById("pinLockModal").classList.remove("open");
+      document.getElementById("pinLockMsg").textContent = "Enter your 4-digit PIN to unlock your study data";
+    } else {
+      document.getElementById("pinLockMsg").textContent = "Incorrect PIN. Try again.";
+      setTimeout(() => { pinBuffer = ""; updatePinDots(); }, 350);
+    }
+  }
+}
+
+function clearPinInput() { pinBuffer = ""; updatePinDots(); }
+function backspacePin() { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); }
+
+function lockAppNow() {
+  if (!state.settings.pin || state.settings.pin.length !== 4) {
+    switchView("tools");
+    showToast("Set a 4-digit PIN in Settings first to lock the app.");
+    return;
+  }
+  pinBuffer = "";
+  updatePinDots();
+  document.getElementById("pinLockModal").classList.add("open");
+}
+
+function switchView(name) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("view-" + name).classList.add("active");
+  const btn = document.querySelector(`.nav-btn[data-view="${name}"]`);
+  if (btn) btn.classList.add("active");
+}
+
+function setSubjectFilter(sub, el) {
+  currentSubFilter = sub;
+  document.querySelectorAll("#subTabs .chip").forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+  renderChapters();
+}
+
+function chapterMasteryRatio(p) {
+  let score = 0;
+  if (p.ncert) score += 0.30;
+  if (p.recall) score += 0.20;
+  if (p.pyq) score += 0.25;
+  if (p.revised) score += 0.15;
+  if (p.dppTotal > 0) score += 0.10 * Math.min(1, p.dppDone / p.dppTotal);
+  else if (p.pyq) score += 0.10;
+  return Math.min(1, score);
+}
+
+function renderHome() {
+  const s = state.settings;
+  const subParts = ["Launched by INCRESH STUDIO"];
+  if (s.studentName) subParts.unshift(s.studentName);
+  if (s.studyMode) subParts.push(s.studyMode);
+  if (s.coachingName) subParts.push(s.coachingName);
+  document.getElementById("hdrSub").textContent = subParts.join(" • ");
+  document.getElementById("hdrLockBtn").style.opacity = (s.pin && s.pin.length === 4) ? "1" : "0.55";
+
+  const now = new Date();
+  const examDt = new Date(s.examDate);
+  const startDt = new Date(s.startDate || todayISO());
+  const effectiveStart = startDt > now ? startDt : now;
+  const diffDays = Math.max(1, Math.ceil((examDt - effectiveStart) / (1000 * 60 * 60 * 24)));
+  const totalDaysFromToday = Math.ceil((examDt - now) / (1000 * 60 * 60 * 24));
+  document.getElementById("hdrCountdown").textContent = totalDaysFromToday > 0 ? `${totalDaysFromToday} Days Left` : "Exam Window";
+
+  const sortedTests = [...state.tests].sort((a, b) => new Date(b.date) - new Date(a.date));
+  const latestTest = sortedTests[0];
+  const latestWithSplits = sortedTests.find(t => t.bio !== "" || t.chem !== "" || t.phys !== "");
+
+  const subMaxMarks = { Biology: 360, Chemistry: 180, Physics: 180 };
+  let totalEstMarks = 0;
+  let totalDppAssigned = 0;
+  let totalDppCompleted = 0;
+  let totalChaptersDone = 0;
+
+  let graphBarsHTML = "";
+  let miniCardsHTML = "";
+
+  ["Biology", "Chemistry", "Physics"].forEach(sub => {
+    const list = WEIGHTAGE_DB[sub];
+    const sumAvgQ = list.reduce((acc, c) => acc + c.avgQ, 0) || 1;
+    let earnedWeight = 0;
+    let completedCount = 0;
+    list.forEach(ch => {
+      const p = getChProg(ch.id);
+      const r = chapterMasteryRatio(p);
+      earnedWeight += ch.avgQ * r;
+      if (r >= 0.75) completedCount++;
+      totalDppAssigned += Number(p.dppTotal || 0);
+      totalDppCompleted += Number(p.dppDone || 0);
+    });
+    totalChaptersDone += completedCount;
+    const pct = Math.round((earnedWeight / sumAvgQ) * 100);
+    const estSubMarks = Math.round((earnedWeight / sumAvgQ) * subMaxMarks[sub]);
+    totalEstMarks += estSubMarks;
+
+    const mockVal = latestWithSplits
+      ? Number(sub === "Biology" ? latestWithSplits.bio : sub === "Chemistry" ? latestWithSplits.chem : latestWithSplits.phys) || 0
+      : 0;
+    const mockPct = Math.max(4, Math.min(100, Math.round((mockVal / subMaxMarks[sub]) * 100)));
+    const syllPct = Math.max(6, pct);
+
+    graphBarsHTML += `
+      <div class="v-col">
+        <div class="v-bar-pair">
+          <div style="display:flex; flex-direction:column; align-items:center;">
+            <span class="v-val">${estSubMarks}</span>
+            <div class="v-bar" style="height:${syllPct}px; background:linear-gradient(180deg, var(--gold-bright), var(--gold));"></div>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center;">
+            <span class="v-val" style="color:var(--green);">${mockVal || "—"}</span>
+            <div class="v-bar" style="height:${mockVal ? mockPct : 8}px; background:var(--green); opacity:${mockVal ? 1 : 0.35};"></div>
+          </div>
+        </div>
+        <div class="v-name">${sub.slice(0,4)}</div>
+        <div class="v-sub">Max ${subMaxMarks[sub]}</div>
+      </div>
+    `;
+
+    miniCardsHTML += `
+      <div style="padding:10px 12px; border:1px solid var(--border-soft); border-radius:12px; background:#070b14; margin-bottom:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.94rem;">${sub}</strong>
+          <span class="tag ${pct >= 70 ? 'tag-ok' : pct >= 40 ? 'tag-med' : 'tag-warn'}">${pct}% • ${estSubMarks}/${subMaxMarks[sub]}</span>
+        </div>
+        <div class="progress-wrap" style="margin:6px 0 4px;"><div class="progress-bar" style="width:${pct}%"></div></div>
+        <div class="sub-txt" style="margin:0; font-size:0.78rem;">${completedCount}/${list.length} chapters mastered</div>
+      </div>
+    `;
+  });
+
+  document.getElementById("subjectGraphBars").innerHTML = graphBarsHTML;
+  document.getElementById("subjectMiniCards").innerHTML = miniCardsHTML;
+
+  const overallPct = Math.round((totalEstMarks / 720) * 100);
+  document.getElementById("homeEstMarks").textContent = `${totalEstMarks} / 720`;
+  document.getElementById("homeProgBar").style.width = `${overallPct}%`;
+  document.getElementById("homeWeightedPct").textContent = `${overallPct}% Weighted Syllabus Readiness`;
+  document.getElementById("homeDppSummary").textContent = `${totalDppCompleted} / ${totalDppAssigned} DPPs Solved`;
+
+  const currentBaseline = latestTest ? Number(latestTest.total) : totalEstMarks;
+  const gap = Number(s.targetScore) - currentBaseline;
+
+  const gapEl = document.getElementById("homeGapText");
+  const gapSubEl = document.getElementById("homeGapSub");
+  const tierEl = document.getElementById("readinessTier");
+
+  if (gap <= 0) {
+    gapEl.textContent = `+${Math.abs(gap)} Ahead`;
+    gapEl.style.color = "var(--green)";
+    tierEl.textContent = "Target Zone Reached";
+    tierEl.className = "tag tag-ok";
+  } else {
+    gapEl.textContent = `${gap} Marks Away`;
+    gapEl.style.color = gap <= 60 ? "var(--gold-bright)" : "var(--red)";
+    tierEl.textContent = gap <= 60 ? "Striking Distance" : gap <= 150 ? "Comeback Momentum" : "Foundation Building";
+    tierEl.className = "tag " + (gap <= 60 ? "tag-high" : "tag-warn");
+  }
+  gapSubEl.textContent = latestTest
+    ? `Latest Full Paper: ${latestTest.total}/720 vs Target ${s.targetScore}`
+    : `Estimated Readiness: ${totalEstMarks}/720 vs Target ${s.targetScore}`;
+
+  const remainingChapters = Math.max(0, 82 - totalChaptersDone);
+  const weeksLeft = Math.max(1, +(diffDays / 7).toFixed(1));
+  const chPerWeek = (remainingChapters / weeksLeft).toFixed(1);
+  const recommendedHrs = chPerWeek >= 3.2 ? "9–11 hrs/day" : chPerWeek >= 2.0 ? "7–8.5 hrs/day" : "5.5–7 hrs/day";
+  const startLabel = startDt > now ? `From ${s.startDate}` : "Starting Today";
+
+  document.getElementById("realityPaceBox").innerHTML = `
+    <div class="reality-box">
+      <div class="reality-val">${remainingChapters} Ch Left</div>
+      <div class="reality-lbl">${startLabel} (${diffDays}d window)</div>
+    </div>
+    <div class="reality-box">
+      <div class="reality-val">${chPerWeek} Ch / Wk</div>
+      <div class="reality-lbl">Required Pace + PYQs</div>
+    </div>
+    <div class="reality-box">
+      <div class="reality-val">${recommendedHrs}</div>
+      <div class="reality-lbl">${s.studyMode || "Self-Study"} Target</div>
+    </div>
+  `;
+
+  const chartBox = document.getElementById("homeTestChart");
+  const recentTests = [...sortedTests].slice(0, 6).reverse();
+  if (recentTests.length === 0) {
+    chartBox.innerHTML = `<div class="sub-txt" style="margin:auto;">No full-length papers logged yet. Enter your latest test above.</div>`;
+  } else {
+    chartBox.innerHTML = recentTests.map(t => {
+      const h = Math.max(8, Math.min(100, Math.round((Math.max(0, t.total) / 720) * 100)));
+      const col = t.total >= s.targetScore ? "var(--green)" : t.total >= s.targetScore - 70 ? "var(--gold)" : "var(--blue)";
+      return `<div class="bar-col">
+        <span style="font-size:0.78rem; font-weight:800;">${t.total}</span>
+        <div class="bar-fill" style="height:${h}%; background:${col};"></div>
+        <span class="bar-lbl">${t.name.slice(0, 9)}</span>
+      </div>`;
+    }).join("");
+    const avgLast3 = Math.round(sortedTests.slice(0, 3).reduce((a, b) => a + Number(b.total), 0) / Math.min(3, sortedTests.length));
+    document.getElementById("homeTestInsight").textContent = `Recent ${Math.min(3, sortedTests.length)}-Paper Avg: ${avgLast3}/720 • Needed gain: ${Math.max(0, s.targetScore - avgLast3)} marks.`;
+  }
+
+  const pendingHigh = allChaptersFlat()
+    .filter(c => chapterMasteryRatio(getChProg(c.id)) < 0.75)
+    .sort((a, b) => b.avgQ - a.avgQ)
+    .slice(0, 5);
+  document.getElementById("homeHighYieldList").innerHTML = pendingHigh.length
+    ? pendingHigh.map(c => `<div class="stat-row">
+        <span><strong>${c.name}</strong> <small style="color:var(--muted);">(${c.subject.slice(0,3)})</small></span>
+        <span class="tag tag-high">~${c.avgQ} Qs/yr</span>
+      </div>`).join("")
+    : `<div class="sub-txt">All high-weightage chapters are above 75% mastery!</div>`;
+
+  const dueList = allChaptersFlat().filter(c => {
+    const p = getChProg(c.id);
+    if (!p.ncert || p.revised || !p.lastRev) return false;
+    const days = Math.floor((now - new Date(p.lastRev)) / (1000 * 60 * 60 * 24));
+    return days >= 7;
+  }).slice(0, 5);
+  document.getElementById("dueRevCount").textContent = dueList.length;
+  document.getElementById("homeDueRevList").innerHTML = dueList.length
+    ? dueList.map(c => `<div class="stat-row">
+        <span>${c.name}</span>
+        <button class="btn btn-sm btn-ghost" onclick="markRevisedNow('${c.id}')">Mark Revised</button>
+      </div>`).join("")
+    : `<div class="sub-txt">No 7-day overdue revisions right now.</div>`;
+}
+
+function renderChapters() {
+  const query = document.getElementById("chSearch").value.trim().toLowerCase();
+  const sortMode = document.getElementById("sortMode").value;
+  let list = currentSubFilter === "All" ? allChaptersFlat() : [...WEIGHTAGE_DB[currentSubFilter]];
+
+  if (query) list = list.filter(c => c.name.toLowerCase().includes(query));
+
+  list.sort((a, b) => {
+    const pa = getChProg(a.id), pb = getChProg(b.id);
+    if (sortMode === "recent_desc") return b.recent3 - a.recent3 || b.avgQ - a.avgQ;
+    if (sortMode === "pending_first") {
+      const doneA = chapterMasteryRatio(pa) >= 0.75 ? 1 : 0;
+      const doneB = chapterMasteryRatio(pb) >= 0.75 ? 1 : 0;
+      return doneA - doneB || b.avgQ - a.avgQ;
+    }
+    if (sortMode === "dpp_pending") {
+      const remA = Math.max(0, (pa.dppTotal || 0) - (pa.dppDone || 0));
+      const remB = Math.max(0, (pb.dppTotal || 0) - (pb.dppDone || 0));
+      return remB - remA || b.avgQ - a.avgQ;
+    }
+    return b.avgQ - a.avgQ || b.total10 - a.total10;
+  });
+
+  document.getElementById("chapterList").innerHTML = list.map(ch => {
+    const p = getChProg(ch.id);
+    const tierTag = ch.avgQ >= 3.5 ? `<span class="tag tag-high">High Yield (~${ch.avgQ} Qs)</span>`
+                  : ch.avgQ >= 2.0 ? `<span class="tag tag-med">Core (~${ch.avgQ} Qs)</span>`
+                  : `<span class="tag tag-low">~${ch.avgQ} Qs</span>`;
+    const dppTotal = Number(p.dppTotal || 0);
+    const dppDone = Number(p.dppDone || 0);
+    return `
+      <div class="ch-item">
+        <div class="ch-top">
+          <div>
+            <h4 class="ch-name">${ch.name}</h4>
+            <div class="ch-meta">
+              <span>${ch.subject}</span> • ${tierTag} • <span>10-Paper Total: <strong>${ch.total10} Qs</strong></span> • <span>2024–26: <strong>${ch.recent3} Qs</strong></span>
+            </div>
+          </div>
+          <span class="tag ${chapterMasteryRatio(p) >= 0.75 ? 'tag-ok' : 'tag-low'}">${Math.round(chapterMasteryRatio(p)*100)}%</span>
+        </div>
+
+        <div class="ch-controls">
+          <label class="chk-box"><input type="checkbox" ${p.ncert ? "checked" : ""} onchange="toggleField('${ch.id}','ncert',this.checked)"> NCERT Read</label>
+          <label class="chk-box"><input type="checkbox" ${p.recall ? "checked" : ""} onchange="toggleField('${ch.id}','recall',this.checked)"> Recall</label>
+          <label class="chk-box"><input type="checkbox" ${p.pyq ? "checked" : ""} onchange="toggleField('${ch.id}','pyq',this.checked)"> PYQs Done</label>
+          <label class="chk-box"><input type="checkbox" ${p.revised ? "checked" : ""} onchange="toggleField('${ch.id}','revised',this.checked)"> Revised</label>
+        </div>
+
+        <div class="dpp-bar">
+          <div style="font-size:0.86rem;">
+            <strong>${p.dppLabel || "DPP"}:</strong> <span style="color:var(--gold-bright); font-weight:800;">${dppDone}</span> / ${dppTotal} done
+          </div>
+          <div class="counter-grp">
+            <button class="cnt-btn" onclick="adjustDpp('${ch.id}', -1, 0)">−</button>
+            <button class="cnt-btn" onclick="adjustDpp('${ch.id}', 1, 0)">+</button>
+            <button class="btn btn-sm btn-ghost" onclick="adjustDpp('${ch.id}', 0, 1)">+Credit</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function toggleField(id, field, val) {
+  const p = getChProg(id);
+  p[field] = val;
+  if (field === "ncert" && val && !p.lastRev) {
+    p.lastRev = todayISO();
+  }
+  saveState();
+}
+
+function markRevisedNow(id) {
+  const p = getChProg(id);
+  p.revised = true;
+  p.lastRev = todayISO();
+  saveState();
+}
+
+function adjustDpp(id, deltaDone, deltaTotal) {
+  const p = getChProg(id);
+  p.dppTotal = Math.max(0, Number(p.dppTotal || 0) + deltaTotal);
+  p.dppDone = Math.max(0, Number(p.dppDone || 0) + deltaDone);
+  if (p.dppDone > p.dppTotal) p.dppTotal = p.dppDone;
+  saveState();
+}
+
+function populateDppSelectors() {
+  const subSel = document.getElementById("dppSubSelect");
+  if (!subSel.options.length) {
+    ["Biology", "Chemistry", "Physics"].forEach(s => {
+      const opt = document.createElement("option");
+      opt.value = s; opt.textContent = s;
+      subSel.appendChild(opt);
+    });
+  }
+  populateDppChapters();
+}
+
+function populateDppChapters() {
+  const sub = document.getElementById("dppSubSelect").value || "Biology";
+  const chSel = document.getElementById("dppChSelect");
+  chSel.innerHTML = WEIGHTAGE_DB[sub].map(c => `<option value="${c.id}">${c.name} (~${c.avgQ} Qs)</option>`).join("");
+}
+
+function saveCustomDpp() {
+  const id = document.getElementById("dppChSelect").value;
+  const label = document.getElementById("dppLabel").value.trim() || "Custom DPP";
+  const tot = Math.max(0, Number(document.getElementById("dppTotalInput").value || 0));
+  const done = Math.max(0, Math.min(tot, Number(document.getElementById("dppDoneInput").value || 0)));
+  const p = getChProg(id);
+  p.dppLabel = label;
+  p.dppTotal = tot;
+  p.dppDone = done;
+  saveState();
+}
+
+function renderDppStudio() {
+  const active = allChaptersFlat().filter(c => Number(getChProg(c.id).dppTotal || 0) > 0);
+  const totAll = active.reduce((a, c) => a + Number(getChProg(c.id).dppTotal || 0), 0);
+  const doneAll = active.reduce((a, c) => a + Number(getChProg(c.id).dppDone || 0), 0);
+  document.getElementById("dppOverallStat").textContent = `${doneAll} / ${totAll} Completed`;
+
+  document.getElementById("dppTrackerList").innerHTML = active.length
+    ? active.map(c => {
+        const p = getChProg(c.id);
+        const pct = p.dppTotal ? Math.round((p.dppDone / p.dppTotal) * 100) : 0;
+        return `<div class="ch-item" style="margin-bottom:9px;">
+          <div class="ch-top">
+            <div>
+              <strong>${c.name}</strong> <span class="tag tag-low">${c.subject}</span>
+              <div class="sub-txt">${p.dppLabel || "DPP"} • ${p.dppDone} of ${p.dppTotal} solved (${pct}%)</div>
+            </div>
+            <div class="counter-grp">
+              <button class="cnt-btn" onclick="adjustDpp('${c.id}', -1, 0)">−</button>
+              <button class="cnt-btn" onclick="adjustDpp('${c.id}', 1, 0)">+</button>
+            </div>
+          </div>
+          <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join("")
+    : `<div class="sub-txt">No custom DPP targets created yet. Assign your coaching or self-study DPP credits above.</div>`;
+}
+
+function quickAddTest() {
+  const name = document.getElementById("qTestName").value.trim() || `Full Paper #${state.tests.length + 1}`;
+  const score = Number(document.getElementById("qTestScore").value);
+  const date = document.getElementById("qTestDate").value || todayISO();
+  if (isNaN(score) || document.getElementById("qTestScore").value === "") return showToast("Please enter valid total marks.");
+  state.tests.push({ id: Date.now(), name, date, bio: "", chem: "", phys: "", total: score, reason: "Full-Length Paper" });
+  document.getElementById("qTestName").value = "";
+  document.getElementById("qTestScore").value = "";
+  saveState();
+}
+
+function addFullTest() {
+  const name = document.getElementById("tName").value.trim() || `Full Paper #${state.tests.length + 1}`;
+  const date = document.getElementById("tDate").value || todayISO();
+  const bio = document.getElementById("tBio").value !== "" ? Number(document.getElementById("tBio").value) : "";
+  const chem = document.getElementById("tChem").value !== "" ? Number(document.getElementById("tChem").value) : "";
+  const phys = document.getElementById("tPhys").value !== "" ? Number(document.getElementById("tPhys").value) : "";
+  let total = document.getElementById("tTotal").value !== "" ? Number(document.getElementById("tTotal").value) : null;
+  if (total === null && (bio !== "" || chem !== "" || phys !== "")) {
+    total = Number(bio || 0) + Number(chem || 0) + Number(phys || 0);
+  }
+  if (total === null || isNaN(total)) return showToast("Enter subject marks or total score.");
+  const reason = document.getElementById("tReason").value;
+  state.tests.push({ id: Date.now(), name, date, bio, chem, phys, total, reason });
+  ["tName", "tBio", "tChem", "tPhys", "tTotal"].forEach(id => document.getElementById(id).value = "");
+  saveState();
+}
+
+function deleteTest(id) {
+  state.tests = state.tests.filter(t => t.id !== id);
+  saveState();
+}
+
+function renderTests() {
+  const sorted = [...state.tests].sort((a, b) => new Date(b.date) - new Date(a.date));
+  document.getElementById("testHistoryList").innerHTML = sorted.length
+    ? sorted.map(t => {
+        const gap = Number(state.settings.targetScore) - Number(t.total);
+        return `<div class="card">
+          <div class="ch-top">
+            <div>
+              <strong>${t.name}</strong> <span class="sub-txt">(${t.date})</span>
+              <div class="ch-meta">
+                ${t.bio !== "" ? `<span>Bio: <strong>${t.bio}</strong></span>` : ""}
+                ${t.chem !== "" ? `<span>Chem: <strong>${t.chem}</strong></span>` : ""}
+                ${t.phys !== "" ? `<span>Phys: <strong>${t.phys}</strong></span>` : ""}
+                <span class="tag tag-low">${t.reason}</span>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:1.18rem; font-weight:900; color:${gap <= 0 ? 'var(--green)' : 'var(--gold-bright)'};">${t.total}/720</div>
+              <button class="btn btn-sm btn-danger" onclick="deleteTest(${t.id})">Delete</button>
+            </div>
+          </div>
+        </div>`;
+      }).join("")
+    : `<div class="card"><div class="sub-txt">No full-length mock test records yet.</div></div>`;
+}
+
+function loadSettingsForm() {
+  const s = state.settings;
+  document.getElementById("cfgName").value = s.studentName || "";
+  document.getElementById("cfgCoaching").value = s.coachingName || "";
+  document.getElementById("cfgTargetScore").value = s.targetScore || 650;
+  document.getElementById("cfgStartDate").value = s.startDate || todayISO();
+  document.getElementById("cfgExamDate").value = s.examDate || "2027-05-02";
+  document.getElementById("cfgPin").value = s.pin || "";
+  setSelectedStudyMode("cfgModeGroup", s.studyMode || "Self-Study Only");
+  document.getElementById("quickScratchpad").value = state.scratchpad || "";
+
+  const tStr = todayISO();
+  document.getElementById("qTestDate").value = tStr;
+  document.getElementById("tDate").value = tStr;
+}
+
+function saveSettings() {
+  const pinRaw = document.getElementById("cfgPin").value.trim();
+  if (pinRaw !== "" && !/^\d{4}$/.test(pinRaw)) {
+    return showToast("PIN must be exactly 4 digits (or leave blank).");
+  }
+  state.settings.studentName = document.getElementById("cfgName").value.trim();
+  state.settings.studyMode = getSelectedStudyMode("cfgModeGroup");
+  state.settings.coachingName = document.getElementById("cfgCoaching").value.trim();
+  state.settings.targetScore = Math.max(200, Math.min(720, Number(document.getElementById("cfgTargetScore").value || 650)));
+  state.settings.startDate = document.getElementById("cfgStartDate").value || todayISO();
+  state.settings.examDate = document.getElementById("cfgExamDate").value || "2027-05-02";
+  state.settings.pin = pinRaw;
+  state.onboarded = true;
+  saveState();
+  showToast("Settings & Reality Planner updated!");
+}
+
+function saveScratchpad(val) {
+  state.scratchpad = val;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  updateBackupPreview();
+}
+
+function exportBackup() {
+  const jsonStr = JSON.stringify(buildBackupEnvelope(), null, 2);
+  const fileName = `neet-comeback-backup-${todayISO()}.json`;
+  let downloadTriggered = false;
+  try {
+    const blob = new Blob([jsonStr], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    downloadTriggered = true;
+  } catch (e) {
+    downloadTriggered = false;
+  }
+  updateBackupPreview();
+  if (downloadTriggered) {
+    showToast("Backup JSON downloaded (use Copy JSON if WebView blocks file save)");
+  } else {
+    copyBackupJson();
+  }
+}
+
+async function copyBackupJson() {
+  const jsonStr = JSON.stringify(buildBackupEnvelope(), null, 2);
+  updateBackupPreview();
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(jsonStr);
+      showToast("Backup JSON copied to clipboard!");
+      return;
+    }
+  } catch (e) {}
+  const box = document.getElementById("backupJsonBox");
+  if (box) {
+    box.removeAttribute("readonly");
+    box.focus();
+    box.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    box.setAttribute("readonly", "readonly");
+    showToast("Backup JSON selected & copied!");
+  }
+}
+
+function openImportModal() {
+  document.getElementById("importJsonTextarea").value = "";
+  document.getElementById("importJsonModal").classList.add("open");
+}
+
+function closeImportModal() {
+  document.getElementById("importJsonModal").classList.remove("open");
+}
+
+function restoreFromJsonText(rawText) {
+  try {
+    const cleaned = String(rawText || "").trim();
+    if (!cleaned) {
+      showToast("Please paste backup JSON first");
+      return;
+    }
+    const parsed = JSON.parse(cleaned);
+    const candidate = (parsed && parsed.data && typeof parsed.data === "object") ? parsed.data : parsed;
+    if (!candidate || typeof candidate !== "object" || !candidate.progress || !candidate.settings) {
+      showToast("Invalid NEET Comeback backup JSON");
+      return;
+    }
+    state = {
+      ...defaultState(),
+      ...candidate,
+      onboarded: true,
+      settings: { ...defaultState().settings, ...(candidate.settings || {}) },
+      tests: Array.isArray(candidate.tests) ? candidate.tests : []
+    };
+    saveState();
+    loadSettingsForm();
+    closeImportModal();
+    showToast("Backup restored successfully!");
+  } catch (err) {
+    showToast("Invalid JSON format — check brackets & quotes");
+  }
+}
+
+function importBackup(ev) {
+  const file = ev.target && ev.target.files ? ev.target.files[0] : null;
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    restoreFromJsonText(e.target.result);
+    ev.target.value = "";
+  };
+  reader.onerror = () => {
+    showToast("Could not read file — try Paste & Restore JSON");
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function resetAndStartFresh() {
+  exportBackup();
+  if (!confirm("A backup export was triggered. Reset all chapters, DPPs, and mock logs to start fresh?")) {
+    return;
+  }
+  const keepProfile = confirm("Keep your Student Name, Exam Date & PIN settings?");
+  const prevSettings = { ...state.settings };
+  state = defaultState();
+  if (keepProfile) {
+    state.settings = prevSettings;
+    state.onboarded = true;
+  }
+  saveState();
+  loadSettingsForm();
+  if (!state.onboarded) {
+    document.getElementById("onboardingModal").classList.add("open");
+  }
+  showToast("App reset to a fresh start!");
+}
+
+/* Focus & Exam Timer */
+let timerSec = 50 * 60;
+let timerInterval = null;
+function formatSec(sec) {
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  return h > 0
+    ? `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`
+    : `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+function setTimerPreset(mins) {
+  clearInterval(timerInterval); timerInterval = null;
+  document.getElementById("timerToggleBtn").textContent = "Start";
+  timerSec = mins * 60;
+  document.getElementById("timerDisplay").textContent = formatSec(timerSec);
+}
+function toggleTimer() {
+  const btn = document.getElementById("timerToggleBtn");
+  if (timerInterval) {
+    clearInterval(timerInterval); timerInterval = null;
+    btn.textContent = "Resume";
+  } else {
+    btn.textContent = "Pause";
+    timerInterval = setInterval(() => {
+      if (timerSec > 0) {
+        timerSec--;
+        document.getElementById("timerDisplay").textContent = formatSec(timerSec);
+      } else {
+        clearInterval(timerInterval); timerInterval = null;
+        btn.textContent = "Start";
+        showToast("Session complete! Log your progress or mock score.");
+      }
+    }, 1000);
+  }
+}
+function resetTimer() { setTimerPreset(50); }
+
+function refreshAll() {
+  renderHome();
+  renderChapters();
+  renderDppStudio();
+  renderTests();
+}
+
+populateDppSelectors();
+loadSettingsForm();
+refreshAll();
+updateBackupPreview();
+initEntryModals();
+</script>
+</body>
+</html>
